@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hot_coffee/Models/comida.dart';
 import 'package:hot_coffee/Views/home.dart';
+import 'package:hot_coffee/Views/pedidos.dart'; // Asegúrate de importar la pantalla de pedidos
 
 class Carta extends StatefulWidget {
   const Carta({super.key});
@@ -18,32 +19,33 @@ class _CartaState extends State<Carta> {
         backgroundColor: Colors.white,
         appBar: AppBar(
           title: Text('CARTA'),
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.white, // Cambiado a tu color personalizado
           elevation: 0,
           bottom: TabBar(
-              labelColor: Color(0xFFff70a6),
-              indicatorColor: Color(0xFFff70a6),
-              indicatorSize: TabBarIndicatorSize.label,
-              tabs: <Widget>[
-                Tab(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 5, right: 5),
-                    child: Text("PLATOS"),
-                  ),
+            labelColor: Color(0xFFff70a6),
+            indicatorColor: Color(0xFFff70a6),
+            indicatorSize: TabBarIndicatorSize.label,
+            tabs: <Widget>[
+              Tab(
+                child: Padding(
+                  padding: EdgeInsets.only(left: 5, right: 5),
+                  child: Text("PLATOS"),
                 ),
-                Tab(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 5, right: 5),
-                    child: Text("BEBIDAS"),
-                  ),
+              ),
+              Tab(
+                child: Padding(
+                  padding: EdgeInsets.only(left: 5, right: 5),
+                  child: Text("BEBIDAS"),
                 ),
-                Tab(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 5, right: 5),
-                    child: Text("POSTRES"),
-                  ),
-                )
-              ]),
+              ),
+              Tab(
+                child: Padding(
+                  padding: EdgeInsets.only(left: 5, right: 5),
+                  child: Text("POSTRES"),
+                ),
+              ),
+            ],
+          ),
         ),
         drawer: menuLateral(),
         body: TabBarView(
@@ -69,40 +71,52 @@ class _CartaState extends State<Carta> {
           mainAxisSpacing: 10,
         ),
         itemBuilder: (context, index) {
-          return Container(
-            margin: EdgeInsets.all(1),
-            padding: EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              color: Color(0xFFedf6f9),
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black,
-                  blurRadius:5,
-                  offset: Offset(3,3),
+          return InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => Pedidos(comida: items[index]),
                 ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                Container(
-                  width: double.infinity,
-                  height: 150, // Tamaño predeterminado para las imágenes
-                  child: Image.asset(
-                    "assets/images/" + items[index].imagen,
-                    fit: BoxFit.cover,
+              );
+            },
+            child: Container(
+              margin: EdgeInsets.all(1),
+              padding: EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                color: Color(0xFFedf6f9),
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black,
+                    blurRadius: 5,
+                    offset: Offset(3, 3),
                   ),
-                ),
-                SizedBox(height: 5),
-                Text(
-                  items[index].nombre,
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                Padding(padding: EdgeInsets.only(top: 5),),
-                Text(items[index].descripcion),
-                Text("S/." + items[index].precio.toString())
-              ],
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: <Widget>[
+                  Container(
+                    width: double.infinity,
+                    height: 150, // Tamaño predeterminado para las imágenes
+                    child: Image.asset(
+                      "assets/images/" + items[index].imagen,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  SizedBox(height: 5),
+                  Text(
+                    items[index].nombre,
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(top: 5),
+                  ),
+                  Text(items[index].descripcion),
+                  Text("S/." + items[index].precio.toString())
+                ],
+              ),
             ),
           );
         },
