@@ -15,29 +15,29 @@ class _CartaState extends State<Carta> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        backgroundColor: Colors.amber,
+        backgroundColor: Color(0xFF353535),
         appBar: AppBar(
           title: Text('CARTA'),
-          backgroundColor: Colors.amber,
+          backgroundColor: Color(0xFF353535),
           elevation: 0,
           bottom: TabBar(
               labelColor: Colors.red,
               indicatorColor: Colors.red,
               indicatorSize: TabBarIndicatorSize.label,
               tabs: <Widget>[
-                new Tab(
+                Tab(
                   child: Padding(
                     padding: EdgeInsets.only(left: 5, right: 5),
                     child: Text("PLATOS"),
                   ),
                 ),
-                new Tab(
+                Tab(
                   child: Padding(
                     padding: EdgeInsets.only(left: 5, right: 5),
                     child: Text("BEBIDAS"),
                   ),
                 ),
-                new Tab(
+                Tab(
                   child: Padding(
                     padding: EdgeInsets.only(left: 5, right: 5),
                     child: Text("POSTRES"),
@@ -48,122 +48,64 @@ class _CartaState extends State<Carta> {
         drawer: menuLateral(),
         body: TabBarView(
           children: <Widget>[
-            Container(
-              padding: EdgeInsets.all(10),
-              child: GridView.builder(
-                  itemCount: platos.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: MediaQuery.of(context).size.width /
-                          (MediaQuery.of(context).size.height / 1.1),
-                      crossAxisSpacing: 10,
-                      mainAxisExtent: 200),
-                  itemBuilder: (context, index) {
-                    return Container(
-                      margin: EdgeInsets.all(5),
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                                color: Color(0x000005cc),
-                                blurRadius: 30,
-                                offset: Offset(10, 10))
-                          ]),
-                      child: Column(
-                        children: <Widget>[
-                          Image.asset("assets/images/" + platos[index].imagen),
-                          Text(
-                            platos[index].nombre,
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Padding(padding: EdgeInsets.only(top: 20)),
-                          Text(platos[index].nombre),
-                          Text("S/." + platos[index].precio.toString())
-                        ],
-                      ),
-                    );
-                  }),
-            ),
-            Container(
-              padding: EdgeInsets.all(10),
-              child: GridView.builder(
-                  itemCount: platos.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: MediaQuery.of(context).size.width /
-                          (MediaQuery.of(context).size.height / 1.1),
-                      crossAxisSpacing: 10,
-                      mainAxisExtent: 200),
-                  itemBuilder: (context, index) {
-                    return Container(
-                      margin: EdgeInsets.all(5),
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                                color: Color(0x000005cc),
-                                blurRadius: 30,
-                                offset: Offset(10, 10))
-                          ]),
-                      child: Column(
-                        children: <Widget>[
-                          Image.asset("assets/images/" + bebidas[index].imagen),
-                          Text(
-                            bebidas[index].nombre,
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Padding(padding: EdgeInsets.only(top: 20)),
-                          Text(bebidas[index].nombre),
-                          Text("S/." + bebidas[index].precio.toString())
-                        ],
-                      ),
-                    );
-                  }),
-            ),
-            Container(
-              padding: EdgeInsets.all(10),
-              child: GridView.builder(
-                  itemCount: platos.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: MediaQuery.of(context).size.width /
-                          (MediaQuery.of(context).size.height / 1.1),
-                      crossAxisSpacing: 10,
-                      mainAxisExtent: 200),
-                  itemBuilder: (context, index) {
-                    return Container(
-                      margin: EdgeInsets.all(5),
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                                color: Color(0x000005cc),
-                                blurRadius: 30,
-                                offset: Offset(10, 10))
-                          ]),
-                      child: Column(
-                        children: <Widget>[
-                          Image.asset("assets/images/" + postres[index].imagen),
-                          Text(
-                            postres[index].nombre,
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Padding(padding: EdgeInsets.only(top: 20)),
-                          Text(postres[index].nombre),
-                          Text("S/." + postres[index].precio.toString())
-                        ],
-                      ),
-                    );
-                  }),
-            )
+            buildGridView(platos),
+            buildGridView(bebidas),
+            buildGridView(postres),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget buildGridView(List<Comida> items) {
+    return Container(
+      padding: EdgeInsets.all(10),
+      child: GridView.builder(
+        itemCount: items.length,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          childAspectRatio: 0.8, // Ajusta este valor para cambiar la relación de aspecto
+          crossAxisSpacing: 10,
+          mainAxisSpacing: 10,
+        ),
+        itemBuilder: (context, index) {
+          return Container(
+            margin: EdgeInsets.all(1),
+            padding: EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x000005cc),
+                  blurRadius: 30,
+                  offset: Offset(10, 10),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  width: double.infinity,
+                  height: 150, // Tamaño predeterminado para las imágenes
+                  child: Image.asset(
+                    "assets/images/" + items[index].imagen,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  items[index].nombre,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Padding(padding: EdgeInsets.only(top: 5)),
+                Text(items[index].descripcion),
+                Text("S/." + items[index].precio.toString())
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -182,52 +124,31 @@ class menuLateral extends StatelessWidget {
           ),
           InkWell(
             child: ListTile(
-              title: Text(
-                "INICIO",
-                style: TextStyle(color: Colors.amberAccent),
-              ),
-              leading: Icon(
-                Icons.home,
-                color: Colors.amber,
-              ),
+              title: Text("INICIO", style: TextStyle(color: Colors.amberAccent)),
+              leading: Icon(Icons.home, color: Colors.amber),
             ),
             onTap: () {
-              Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (BuildContext) => home()));
+              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));
             },
           ),
           InkWell(
             child: ListTile(
-              title: Text(
-                "CARTA",
-                style: TextStyle(color: Colors.amberAccent),
-              ),
-              leading: Icon(
-                Icons.airplay,
-                color: Colors.amber,
-              ),
+              title: Text("CARTA", style: TextStyle(color: Colors.amberAccent)),
+              leading: Icon(Icons.airplay, color: Colors.amber),
             ),
             onTap: () {
-              Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (BuildContext) => home()));
+              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));
             },
           ),
           InkWell(
             child: ListTile(
-              title: Text(
-                "CARRITO",
-                style: TextStyle(color: Colors.amberAccent),
-              ),
-              leading: Icon(
-                Icons.add_shopping_cart,
-                color: Colors.amber,
-              ),
+              title: Text("CARRITO", style: TextStyle(color: Colors.amberAccent)),
+              leading: Icon(Icons.add_shopping_cart, color: Colors.amber),
             ),
             onTap: () {
-              Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (BuildContext) => home()));
+              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));
             },
-          )
+          ),
         ],
       ),
     );
