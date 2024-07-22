@@ -97,12 +97,15 @@ class _CartaState extends State<Carta> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: <Widget>[
-                  Container(
-                    width: double.infinity,
-                    height: 150, // Tamaño predeterminado para las imágenes
-                    child: Image.asset(
-                      "assets/images/" + items[index].imagen,
-                      fit: BoxFit.cover,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10), // Bordes redondeados
+                    child: Container(
+                      width: double.infinity,
+                      height: 150, // Tamaño predeterminado para las imágenes
+                      child: Image.asset(
+                        "assets/images/" + items[index].imagen,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                   SizedBox(height: 5),
