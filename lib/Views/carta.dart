@@ -15,14 +15,14 @@ class _CartaState extends State<Carta> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        backgroundColor: Color(0xFF353535),
+        backgroundColor: Colors.white,
         appBar: AppBar(
           title: Text('CARTA'),
-          backgroundColor: Color(0xFF353535),
+          backgroundColor: Colors.white,
           elevation: 0,
           bottom: TabBar(
-              labelColor: Colors.red,
-              indicatorColor: Colors.red,
+              labelColor: Color(0xFFff70a6),
+              indicatorColor: Color(0xFFff70a6),
               indicatorSize: TabBarIndicatorSize.label,
               tabs: <Widget>[
                 Tab(
@@ -73,13 +73,13 @@ class _CartaState extends State<Carta> {
             margin: EdgeInsets.all(1),
             padding: EdgeInsets.all(3),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Color(0xFFedf6f9),
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
-                  color: Color(0x000005cc),
-                  blurRadius: 30,
-                  offset: Offset(10, 10),
+                  color: Colors.black,
+                  blurRadius:5,
+                  offset: Offset(3,3),
                 ),
               ],
             ),
@@ -99,7 +99,7 @@ class _CartaState extends State<Carta> {
                   items[index].nombre,
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-                Padding(padding: EdgeInsets.only(top: 5)),
+                Padding(padding: EdgeInsets.only(top: 5),),
                 Text(items[index].descripcion),
                 Text("S/." + items[index].precio.toString())
               ],
