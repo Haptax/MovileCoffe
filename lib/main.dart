@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hot_coffee/Views/carta.dart'; // Asegúrate de que la ruta es correcta.
+import 'package:hot_coffee/Views/carta.dart'; 
+
 
 void main() {
   runApp(const MyApp());
@@ -86,5 +87,4 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 }
-
 // Hola, este es un cambio muy pro del Migue

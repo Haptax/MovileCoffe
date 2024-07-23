@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hot_coffee/Models/comida.dart';
 
+
 class Pedidos extends StatefulWidget {
   final Comida comida;
 
@@ -143,7 +144,7 @@ class _PedidosState extends State<Pedidos> {
                   color: Colors.black, // Hacer el ícono de color negro
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xFFff70a6), // Cambiar el color del botón
+                  backgroundColor: Color.fromARGB(255, 53, 224, 110), // Cambiar el color del botón
                   padding: EdgeInsets.all(16), // Tamaño del botón
                   shape: CircleBorder(), // Forma circular del botón
                 ),
@@ -155,3 +156,4 @@ class _PedidosState extends State<Pedidos> {
     );
   }
 }
+
