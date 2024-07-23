@@ -1,5 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.qr_order_project">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--package="com.example.qr_order_project"-->
     <application
         android:label="hot_coffee"
         android:name="${applicationName}"

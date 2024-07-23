@@ -1,29 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hot_coffee/Views/codigo_qr.dart';
-import 'package:hot_coffee/Views/order_provider.dart';
-import 'package:provider/provider.dart';
 
 
-void main() {
-  runApp(MyApp());
-}
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => OrderProvider()),
-      ],
-      child: MaterialApp(
-        home: QRScanner(),
-      ),
-    );
-  }
-}
-
-/*
 void main() {
   runApp(const MyApp());
 }
@@ -100,5 +78,4 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
-*/
 
