@@ -140,8 +140,8 @@ class _PedidosState extends State<Pedidos> {
                 onPressed: () {
                   final orderDetails = 'Producto: ${widget.comida.nombre}\n'
                       'Precio: \$${widget.comida.precio}\n'
-                      'Cantidad de Azúcar: $selectedSugar\n'
-                      'Tamaño: $selectedSize\n'
+                      'Cantidad de Azucar: $selectedSugar\n'
+                      'Tamanio: $selectedSize\n'
                       'Cantidad: $quantity';
                   Navigator.push(
                     context,
