@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hot_coffee/Models/comida.dart';
 import 'package:hot_coffee/Views/home.dart';
-import 'package:hot_coffee/Views/pedidos.dart'; // Asegúrate de importar la pantalla de pedidos
+import 'package:hot_coffee/Views/pedidos.dart'; 
 
 class Carta extends StatefulWidget {
   const Carta({super.key});
@@ -136,13 +136,13 @@ class menuLateral extends StatelessWidget {
         children: <Widget>[
           UserAccountsDrawerHeader(
             accountName: Text("Hot Coffee"),
-            decoration: BoxDecoration(color: Colors.amber),
+            decoration: BoxDecoration(color: Color.fromRGBO(201, 155, 95, 0.922)),
             accountEmail: null,
           ),
           InkWell(
             child: ListTile(
-              title: Text("INICIO", style: TextStyle(color: Colors.amberAccent)),
-              leading: Icon(Icons.home, color: Colors.amber),
+              title: Text("INICIO", style: TextStyle(color: Color.fromARGB(211, 230, 156, 88))),
+              leading: Icon(Icons.home, color: Color.fromARGB(211, 230, 156, 88)),
             ),
             onTap: () {
               Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));
@@ -150,8 +150,8 @@ class menuLateral extends StatelessWidget {
           ),
           InkWell(
             child: ListTile(
-              title: Text("CARTA", style: TextStyle(color: Colors.amberAccent)),
-              leading: Icon(Icons.airplay, color: Colors.amber),
+              title: Text("CARTA", style: TextStyle(color: Color.fromARGB(211, 230, 156, 88))),
+              leading: Icon(Icons.airplay, color: Color.fromARGB(211, 230, 156, 88)),
             ),
             onTap: () {
               Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));
@@ -159,8 +159,8 @@ class menuLateral extends StatelessWidget {
           ),
           InkWell(
             child: ListTile(
-              title: Text("CARRITO", style: TextStyle(color: Colors.amberAccent)),
-              leading: Icon(Icons.add_shopping_cart, color: Colors.amber),
+              title: Text("CARRITO", style: TextStyle(color: Color.fromARGB(211, 230, 156, 88))),
+              leading: Icon(Icons.add_shopping_cart, color: Color.fromARGB(211, 230, 156, 88)),
             ),
             onTap: () {
               Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));
