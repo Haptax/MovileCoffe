@@ -1,0 +1,8 @@
+com.example.qr_scan_project.app-pngs-0 C:\moviles\hot_coffee\android\app\build\generated\res\pngs\debug
+com.example.qr_scan_project.app-resValues-1 C:\moviles\hot_coffee\android\app\build\generated\res\resValues\debug
+com.example.qr_scan_project.app-rs-2 C:\moviles\hot_coffee\android\app\build\generated\res\rs\debug
+com.example.qr_scan_project.app-mergeDebugResources-3 C:\moviles\hot_coffee\android\app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+com.example.qr_scan_project.app-mergeDebugResources-4 C:\moviles\hot_coffee\android\app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+com.example.qr_scan_project.app-merged_res-5 C:\moviles\hot_coffee\android\app\build\intermediates\merged_res\debug
+com.example.qr_scan_project.app-debug-6 C:\moviles\hot_coffee\android\app\src\debug\res
+com.example.qr_scan_project.app-main-7 C:\moviles\hot_coffee\android\app\src\main\res
