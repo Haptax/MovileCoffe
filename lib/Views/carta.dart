@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hot_coffee/Models/comida.dart';
-import 'package:hot_coffee/Views/home.dart';
+
 import 'package:hot_coffee/Views/pedidos.dart'; 
 
 class Carta extends StatefulWidget {

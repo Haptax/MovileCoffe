@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-<<<<<<< HEAD
-import 'package:hot_coffee/Views/carta.dart'; 
-=======
-
->>>>>>> stefy
+import 'package:flutter/material.dart'; 
 
 
 void main() {
@@ -82,7 +77,4 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
-<<<<<<< HEAD
-=======
 
->>>>>>> stefy
