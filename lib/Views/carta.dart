@@ -16,14 +16,14 @@ class _CartaState extends State<Carta> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
         appBar: AppBar(
           title: Text('CARTA'),
-          backgroundColor: Colors.white, // Cambiado a tu color personalizado
+          backgroundColor: const Color.fromARGB(255, 255, 255, 255), // Cambiado a tu color personalizado
           elevation: 0,
           bottom: TabBar(
-            labelColor: Color(0xFFff70a6),
-            indicatorColor: Color(0xFFff70a6),
+            labelColor: Color.fromARGB(255, 76, 175, 80),
+            indicatorColor: Color.fromARGB(255, 76, 175, 80),
             indicatorSize: TabBarIndicatorSize.label,
             tabs: <Widget>[
               Tab(
@@ -84,7 +84,7 @@ class _CartaState extends State<Carta> {
               margin: EdgeInsets.all(1),
               padding: EdgeInsets.all(3),
               decoration: BoxDecoration(
-                color: Color(0xFFedf6f9),
+                color: Color.fromARGB(255, 155, 221, 157),
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
@@ -135,14 +135,14 @@ class menuLateral extends StatelessWidget {
       child: ListView(
         children: <Widget>[
           UserAccountsDrawerHeader(
-            accountName: Text("Hot Coffee"),
-            decoration: BoxDecoration(color: Color.fromRGBO(201, 155, 95, 0.922)),
+            accountName: Text("HOT COFFEE ☕"),
+            decoration: BoxDecoration(color: Color.fromRGBO(87, 161, 80, 0.922)),
             accountEmail: null,
           ),
           InkWell(
             child: ListTile(
-              title: Text("INICIO", style: TextStyle(color: Color.fromARGB(211, 230, 156, 88))),
-              leading: Icon(Icons.home, color: Color.fromARGB(211, 230, 156, 88)),
+              title: Text("INICIO", style: TextStyle(color: Color.fromARGB(255, 55, 141, 55))),
+              leading: Icon(Icons.home, color: Color.fromARGB(255, 55, 141, 55)),
             ),
             onTap: () {
               Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));
@@ -150,8 +150,8 @@ class menuLateral extends StatelessWidget {
           ),
           InkWell(
             child: ListTile(
-              title: Text("CARTA", style: TextStyle(color: Color.fromARGB(211, 230, 156, 88))),
-              leading: Icon(Icons.airplay, color: Color.fromARGB(211, 230, 156, 88)),
+              title: Text("CARTA", style: TextStyle(color: Color.fromARGB(255, 55, 141, 55))),
+              leading: Icon(Icons.airplay, color: Color.fromARGB(255, 55, 141, 55)),
             ),
             onTap: () {
               Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));
@@ -159,8 +159,8 @@ class menuLateral extends StatelessWidget {
           ),
           InkWell(
             child: ListTile(
-              title: Text("CARRITO", style: TextStyle(color: Color.fromARGB(211, 230, 156, 88))),
-              leading: Icon(Icons.add_shopping_cart, color: Color.fromARGB(211, 230, 156, 88)),
+              title: Text("CARRITO", style: TextStyle(color: Color.fromARGB(255, 55, 141, 55))),
+              leading: Icon(Icons.add_shopping_cart, color: Color.fromARGB(255, 55, 141, 55)),
             ),
             onTap: () {
               Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => home()));

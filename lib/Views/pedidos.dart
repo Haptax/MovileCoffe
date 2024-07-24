@@ -155,7 +155,7 @@ class _PedidosState extends State<Pedidos> {
                   color: Colors.black, // Hacer el ícono de color negro
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color.fromARGB(255, 53, 224, 110), // Cambiar el color del botón
+                  backgroundColor: Color.fromARGB(255, 76, 175, 80), // Cambiar el color del botón
                   padding: EdgeInsets.all(16), // Tamaño del botón
                   shape: CircleBorder(), // Forma circular del botón
                 ),

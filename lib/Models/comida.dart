@@ -28,7 +28,7 @@ final platos = [
       descripcion: "Desayuno deliii"),
   new Comida(
       id: 3,
-      nombre: "Desayuno Buffet",
+      nombre: "Desayuno Continetal",
       precio: 10.50,
       imagen: "desayuno2.jpg",
       descripcion: "Desayuno deliii"),
